@@ -1,0 +1,454 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Тыныс алу тесті</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one left-aligned column; a segmented result strip (60 ticks) is the page's single bold element. */
+:root{
+  --bg:#EEF3F2; --surface:#FFFFFF; --ink:#0E2A2B; --muted:#52706E; --line:#CFDCDA;
+  --accent:#0F6B70; --accent-ink:#FFFFFF; --accent-wash:#DDEEEE;
+  --amber:#E3A008; --focus:#C98A00;
+  --good:#1E8E4E; --good-wash:#DFF3E6;
+  --bad:#C23B2E; --bad-wash:#FBE4E1;
+  --font:'Golos Text',system-ui,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1819; --surface:#112527; --ink:#E7F2F0; --muted:#98B3B0; --line:#28484A;
+    --accent:#5CC8CC; --accent-ink:#062A2C; --accent-wash:#12373A;
+    --amber:#F2B632; --focus:#F2B632;
+    --good:#5CCB8A; --good-wash:#153A27;
+    --bad:#FF8F83; --bad-wash:#3D1C1A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1819; --surface:#112527; --ink:#E7F2F0; --muted:#98B3B0; --line:#28484A;
+  --accent:#5CC8CC; --accent-ink:#062A2C; --accent-wash:#12373A;
+  --amber:#F2B632; --focus:#F2B632;
+  --good:#5CCB8A; --good-wash:#153A27;
+  --bad:#FF8F83; --bad-wash:#3D1C1A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font:16px/1.55 var(--font);
+  padding-block:24px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;color:var(--ink);margin-bottom:28px;flex-wrap:wrap}
+.top svg{flex:none;color:var(--accent)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(30px,6.4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:8px 0 14px;text-wrap:balance}
+h2{font-size:clamp(20px,4.2vw,26px);line-height:1.3;font-weight:700;margin:0;text-wrap:balance}
+h3{font-size:18px;margin:0 0 12px}
+.lead{max-width:60ch;color:var(--muted);margin:0 0 24px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+
+/* mix strip */
+.mix{margin:0 0 28px}
+.mix-bar{display:flex;gap:3px;height:14px}
+.mix-bar span{border-radius:3px}
+.m-e{background:var(--amber)} .m-b{background:var(--accent)}
+.mix-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-top:12px}
+.mix-legend div{display:flex;flex-direction:column;min-width:0}
+.mix-legend b{font-size:28px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.mix-legend small{color:var(--muted);font-size:14px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+
+/* mode */
+fieldset{border:0;padding:0;margin:0 0 24px;display:grid;gap:10px}
+legend{padding:0;margin-bottom:10px;font-weight:700}
+.mode{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 16px;border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r);cursor:pointer}
+.mode input{margin:4px 0 0;accent-color:var(--accent);width:18px;height:18px}
+.mode b{display:block}
+.mode span span{color:var(--muted);font-size:14px}
+.mode:has(input:checked){border-color:var(--accent);background:var(--accent-wash)}
+.mode:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:var(--r);border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,.opt:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hint{margin:14px 0 0;color:var(--muted);font-size:14px}
+
+/* quiz */
+.bar{margin-bottom:16px}
+.bar-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.bar-row b{font-size:20px;font-variant-numeric:tabular-nums}
+.ticks{display:grid;gap:2px;height:16px;align-items:center}
+.tick{height:8px;border-radius:2px;background:var(--line)}
+.tick.ok{background:var(--good)} .tick.bad{background:var(--bad)} .tick.sel{background:var(--accent)}
+.tick.cur{transform:scaleY(2);background:var(--amber)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,28px)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.tag::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--accent)}
+.tag[data-g="e"]::before{background:var(--amber)}
+#q{margin-bottom:20px;outline:none}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 14px;min-height:52px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r);font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover{border-color:var(--accent)}
+.opt .key{font-family:var(--mono);font-size:12px;width:26px;height:26px;display:grid;place-items:center;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.opt .mark{font-weight:800;min-width:1ch}
+.opt.sel{border-color:var(--accent);background:var(--accent-wash)}
+.opt.ok{border-color:var(--good);background:var(--good-wash)}
+.opt.ok .mark{color:var(--good)}
+.opt.bad{border-color:var(--bad);background:var(--bad-wash)}
+.opt.bad .mark{color:var(--bad)}
+.opt[aria-disabled="true"]{cursor:default}
+.opt[aria-disabled="true"]:hover{border-color:var(--line)}
+.opt.ok[aria-disabled="true"]:hover{border-color:var(--good)}
+.opt.bad[aria-disabled="true"]:hover{border-color:var(--bad)}
+.fb{min-height:28px;margin-top:14px;font-weight:600}
+.fb.good{color:var(--good)} .fb.bad{color:var(--bad)}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}
+.actions .btn{flex:0 1 auto}
+#next{margin-left:auto}
+
+/* result */
+.score{display:flex;align-items:baseline;gap:12px;margin:6px 0 4px}
+.score #sc{font-size:clamp(64px,16vw,104px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.score .of{font-size:clamp(22px,5vw,32px);color:var(--muted);font-weight:600}
+#verdict{margin:0 0 20px;font-size:18px;font-weight:600}
+.stats{display:grid;gap:14px;margin-bottom:24px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline}
+.srow .meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.srow .meter i{display:block;height:100%;background:var(--accent)}
+.srow[data-g="e"] .meter i{background:var(--amber)}
+.srow b{font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.wrong{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.wrong li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:var(--r);padding:14px 16px;min-width:0;overflow-wrap:anywhere}
+.wrong .q{font-weight:600;margin:0 0 8px}
+.wrong .a{margin:2px 0;font-size:15px}
+.wrong .a.bad{color:var(--bad)} .wrong .a.good{color:var(--good)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:600px){.opt{padding:14px 16px}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <svg viewBox="0 0 176 40" width="132" height="30" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <polygon points="14,8 26,8 32,20 26,32 14,32 8,20"/>
+        <polygon points="50,8 62,14 58,30 42,30 38,14"/>
+        <line x1="32" y1="20" x2="38" y2="19"/>
+        <line x1="60" y1="24" x2="80" y2="20"/>
+      </g>
+      <g fill="#E3A008">
+        <circle cx="94" cy="20" r="12"/><circle cx="124" cy="20" r="12"/><circle cx="154" cy="20" r="12"/>
+      </g>
+      <g fill="#0E2A2B" font-family="Golos Text,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+        <text x="94" y="25">Ф</text><text x="124" y="25">Ф</text><text x="154" y="25">Ф</text>
+      </g>
+    </svg>
+    <span class="eyebrow">Биология · Тыныс алу</span>
+  </header>
+
+  <main>
+    <section id="start">
+      <h1>Тыныс алу: 60 сұрақтық тест</h1>
+      <p class="lead">Тыныс алу тақырыбы бойынша барлық сұрақтар араласып келеді. Сұрақтар мен жауаптардың реті әр тапсырған сайын өзгереді.</p>
+
+      <div class="mix">
+        <div class="mix-legend">
+          <div><b>60</b><span>сұрақ</span><small>Тыныс алу тақырыбы</small></div>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Тапсыру режимі</legend>
+        <label class="mode"><input type="radio" name="mode" value="practice" checked>
+          <span><b>Жаттығу</b><span>Әр жауаптан кейін дұрыс жауап бірден көрінеді.</span></span></label>
+        <label class="mode"><input type="radio" name="mode" value="exam">
+          <span><b>Емтихан</b><span>Нәтиже мен қателер тек соңында көрсетіледі.</span></span></label>
+      </fieldset>
+
+      <button id="go" class="btn" type="button">Тестті бастау</button>
+      <p class="hint">Жауапты 1–4 пернелерімен таңдап, Enter не → арқылы келесі сұраққа өтуге болады.</p>
+    </section>
+
+    <section id="quiz" hidden>
+      <div class="bar">
+        <div class="bar-row">
+          <b id="pos">1 / 60</b>
+          <span id="live" class="muted"></span>
+          <span id="time" class="mono muted">0:00</span>
+        </div>
+        <div id="ticks" class="ticks" aria-hidden="true"></div>
+      </div>
+      <article class="card">
+        <h2 id="q" tabindex="-1"></h2>
+        <div id="opts" class="opts" role="group" aria-label="Жауап нұсқалары"></div>
+        <div id="fb" class="fb" aria-live="polite"></div>
+        <div class="actions">
+          <button id="prev" class="btn ghost" type="button">Алдыңғы</button>
+          <button id="next" class="btn" type="button" disabled>Келесі</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="result" hidden>
+      <div class="eyebrow">Нәтиже</div>
+      <div class="score"><span id="sc">0</span><span id="of" class="of">/ 60</span></div>
+      <p id="verdict"></p>
+      <div class="stats">
+        <div class="srow"><span>Жалпы дұрыс жауап</span><b id="pct">0%</b><div class="meter"><i id="pctbar" style="width:0%"></i></div></div>
+        <div class="srow"><span>Жұмсалған уақыт</span><b id="spent" class="mono">0:00</b></div>
+      </div>
+      <div class="btns">
+        <button id="again" class="btn" type="button">Қайта тапсыру</button>
+        <button id="retry" class="btn ghost" type="button" hidden>Тек қателермен жұмыс</button>
+        <button id="home" class="btn ghost" type="button">Басына оралу</button>
+      </div>
+      <div id="wrongbox">
+        <h3>Қателер</h3>
+        <ol id="wrong" class="wrong"></ol>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* Row: [group, label, question, correct, wrong1, wrong2, wrong3] */
+var Q = [
+['e','1-нұсқа','Өсімдіктер мен жануарлардың барлық жасушасында болатын энергия көзі:','АТФ','Гликоген','Крахмал','Целлюлоза'],
+['e','1-нұсқа','Бұлшықет талшықтарының жиырылу аппараты:','Миофибрилла','Сарколемма','Саркоплазма','Саркоплазмалық ретикулум'],
+['e','1-нұсқа','Келликердің митохондрияға берген атауы:','Саркосома','Биопласт','Криста','Матрикс'],
+['e','1-нұсқа','Саркомер құрамындағы жіңішке филаменттер:','Актин','Миозин','Коллаген','Эластин'],
+
+['e','2-нұсқа','Ф. Липман анықтаған АТФ құрамындағы байланыс:','Макроэргиялық байланыс','Пептидтік байланыс','Сутектік байланыс','Гликозидтік байланыс'],
+['e','2-нұсқа','Бұлшықет талшығының ішіндегі цитоплазма:','Саркоплазма','Сарколемма','Миофибрилла','Матрикс'],
+['e','2-нұсқа','Кребс циклінің соңында қайтадан қалпына келетін қышқыл:','Қымыздықсірке қышқылы','Лимон қышқылы','Сүт қышқылы','Пирожүзім қышқылы'],
+['e','2-нұсқа','Триптофанның тотығуын катализдейтін фермент:','Моноаминоксидаза','Монооксигеназа','Фосфолипаза','АТФ-синтетаза'],
+
+['e','3-нұсқа','АТФ құрамындағы пентозалық көмірсу:','Рибоза','Глюкоза','Фруктоза','Крахмал'],
+['e','3-нұсқа','Метаболизмнің бірінші атқаратын қызметі қандай?','Жасушаны құрылыс материалымен қамтамасыз ету','Жасушаны энергиямен қамтамасыз ету','Жасушаның бөлінуін реттеу','Тұқым қуалайтын ақпаратты сақтау'],
+['e','3-нұсқа','Митохондриядағы тарақ тәрізді қатпарлар қалай аталады?','Криста','Матрикс','Порин','Тилакоид'],
+['e','3-нұсқа','Липидтер синтезделетін органоид:','Эндоплазмалық тор','Рибосома','Лизосома','Пластидтер'],
+
+['e','4-нұсқа','АТФ шығу тегі бойынша қандай құрылым?','Нуклеотид','Аминқышқыл','Липид','Полисахарид'],
+['e','4-нұсқа','Пирожүзім қышқылы анаэробты ыдырауда қандай қосылысқа айналады?','Сүт қышқылы','Сірке қышқылы','Лимон қышқылы','Қымыздықсірке қышқылы'],
+['e','4-нұсқа','Глюкозаның оттексіз ыдырауы жүретін орын:','Цитоплазмада','Митохондрия матриксінде','Ядрода','Рибосомада'],
+['e','4-нұсқа','Ішкі мүшелер мен қан тамырларының қабырғасын түзетін бұлшықет:','Бірыңғай салалы бұлшықет','Көлденең жолақты бұлшықет','Жүрек бұлшықеті','Тонустық талшықтар'],
+
+['e','5-нұсқа','АТФ синтезі жүретін органоид:','Митохондрия','Рибосома','Ядро','Лизосома'],
+['e','5-нұсқа','Глюкозаның анаэробты ыдырауында түзілетін таза АТФ мөлшері:','2 АТФ','4 АТФ','12 АТФ','36 АТФ'],
+['e','5-нұсқа','«Митохондрия» атауын берген ғалым:','К. Бенда','Р. Келликер','Р. Альтман','Г. Кребс'],
+['e','5-нұсқа','Бұлшықеттегі жуан филаменттер:','Миозин','Актин','Коллаген','Эластин'],
+
+['e','6-нұсқа','Жасушалық тыныс алудың негізгі мақсаты қандай?','АТФ энергиясын алу','Көмірқышқыл газын жинақтау','Су мен тұздарды сақтау','Тұқым қуалайтын ақпаратты көшіру'],
+['e','6-нұсқа','Глюкозаның оттексіз ыдырауы неше реакциядан тұрады?','10','5','8','12'],
+['e','6-нұсқа','Митохондрияны «биопласт» деп атаған ғалым:','Р. Альтман','К. Бенда','Р. Келликер','Ф. Липман'],
+['e','6-нұсқа','Лимон қышқылы циклі қазір қалай аталады?','Кребс циклі','Кальвин циклі','Гликолиз','Тыныс алу тізбегі'],
+
+['e','7-нұсқа','Адамның негізгі қозғалысын қамтамасыз ететін бұлшықет:','Көлденең жолақты бұлшықет','Бірыңғай салалы бұлшықет','Жүрек бұлшықеті','Миофибрилла'],
+['e','7-нұсқа','Глюкозаның аэробты (оттекті) ыдырауында түзілетін АТФ мөлшері:','36 АТФ','2 АТФ','12 АТФ','60 АТФ'],
+['e','7-нұсқа','Квас дайындауда пайдаланылатын ашу түрі:','Спирттік ашу','Сүт қышқылды ашу','Сірке қышқылды ашу','Ацетонды ашу'],
+['e','7-нұсқа','Атмосфера құрамындағы тыныс алуға қатысатын ең маңызды элемент:','Оттек','Азот','Көміртек','Сутек'],
+
+['e','8-нұсқа','Бұлшықет жиырылуын зерттейтін құрал:','Кимограф','Спирометр','Динамометр','Тонометр'],
+['e','8-нұсқа','Бұлшықеттің қысым қалыптаспай қысқаруы:','Изотоникалық','Изометриялық','Ауксотоникалық','Тетаникалық'],
+['e','8-нұсқа','Әр миофибрилла шамамен неше протофибрилладан тұрады?','2500','500','1000','5000'],
+['e','8-нұсқа','Организмдердің ішкі параметрлерін өзгеріссіз сақтау қабілеті:','Гомеостаз','Метаболизм','Катаболизм','Анаболизм'],
+
+['b','§1','АТФ-тің ең көп мөлшері қай жасушаларда болады?','Қаңқа бұлшықеттерінде','Эпителий жасушаларында','Майлы ұлпа жасушаларында','Эритроциттерде'],
+['b','§1','Қаңқа бұлшықеттеріндегі АТФ мөлшері:','0,2–0,5%','0,04%','2–5%','10–20%'],
+['b','§1','Бұлшықетте АТФ қоры неше жиырылуға дейін жетеді?','20–30 жиырылуға','2–3 жиырылуға','200–300 жиырылуға','2000-ға жуық жиырылуға'],
+['b','§1','АТФ-тің соңғы фосфор қышқылы қалдығы бөлініп шыққаннан кейін ол неге ауысады?','АДФ-ке','АМФ-ке','НАД-қа','ПЖҚ-ға'],
+['b','§1','Гликоген жиналатын мүше:','Бауыр','Бүйрек','Өкпе','Асқазан'],
+
+['b','§2','Глюкозаның анаэробты ыдырауында сутек акцепторы ретінде қолданылатын зат:','НАД','АТФ','АДФ','Рибоза'],
+['b','§2','Анаэробты ыдыраудың екінші кезеңінде түзілетін АТФ мөлшері:','4 молекула АТФ','1 молекула АТФ','12 молекула АТФ','36 молекула АТФ'],
+['b','§2','Сүтқышқылды ашуда энергияның айналу тиімділігі:','40,8%','5%','25%','55%'],
+['b','§2','Ашытқы саңырауқұлақтары ПЖҚ-ны неге ыдыратады?','Этил спирті мен көмірқышқыл газына','Сүт қышқылы мен суға','Ацетон мен сірке қышқылына','Глюкоза мен оттекке'],
+
+['b','§3','Глюкозаның бір молекуласы толық ыдырағанда (гликолизбен қоса) түзілетін жалпы АТФ мөлшері:','38 АТФ','2 АТФ','18 АТФ','76 АТФ'],
+['b','§3','Глюкозаның аэробты ыдырауы жүзеге асатын орын:','Митохондрияның ішкі мембранасы','Цитоплазма','Ядро','Рибосома'],
+['b','§3','Жүйке және бұлшықет жасушалары үшін уытты зат:','Сүт қышқылы','Көмірқышқыл газы','Су','Ацетил-КоА'],
+
+['b','§4','Зат алмасудың неше кезеңі бар?','3','2','4','5'],
+['b','§4','Анаболизмнің басқа атауы:','Пластикалық алмасу (ассимиляция)','Энергетикалық алмасу','Диссимиляция','Гликолиз'],
+['b','§4','Күрделі молекулалардың жай молекулаларға ыдырау реакцияларының жиынтығы:','Катаболизм','Анаболизм','Гомеостаз','Ассимиляция'],
+['b','§4','Қан бір жыл ішінде толығымен неше рет жаңарады?','3 рет','1 рет','6 рет','12 рет'],
+['b','§4','Тәулігіне ауысатын эритроцит саны:','450 млрд','30 млрд','450 млн','4,5 млрд'],
+
+['b','§5','Энергетикалық алмасудың бірінші кезеңі:','Дайындық кезеңі','Оттексіз кезең','Оттекті кезең','Бөліну кезеңі'],
+
+['b','§6','Митохондрияның ұзындығы:','1,5–10 мкм','0,25–1,00 мкм','15–100 мкм','1–2 мм'],
+['b','§6','Митохондрияның сыртқы мембранасындағы өзек түзуші нәруыз:','Порин','Гемоглобин','Инсулин','Альбумин'],
+['b','§6','Митохондрия матриксінде болады:','Кребс циклінің ферменттік жүйелері, митохондриялық ДНҚ, РНҚ, рибосомалар','Тыныс алу тізбегінің ферменттері мен АТФ-синтетаза кешендері','Порин мен монооксигеназа','Хромосомалар мен ядрошық'],
+['b','§6','«Элементар бөлшектер» (АТФ-синтетазаның молекулалары) неден тұрады?','Шоғырбас, аяқша, негіз','Ядро, цитоплазма, мембрана','Матрикс, криста, порин','Актин, миозин, тропонин'],
+
+['b','§7','Митохондриялар «жүзіп жүретін» жасушалар:','Бауыр жасушасы','Қаңқа бұлшықет жасушасы','Эпителий жасушасы','Жүрек бұлшықеті жасушасы'],
+
+['b','§8','Г. Кребс ди- және трикарбон қышқылдарының катализдік цикл түзетінін қай жылы анықтады?','1937 жылы','1850 жылы','1894 жылы','1941 жылы'],
+['b','§8','Ацетил-КоА-ның әрбір тотыққан молекуласынан қанша жұп сутек атомы түзіледі?','Төрт жұп','Бір жұп','Екі жұп','Сегіз жұп'],
+
+['b','§9','Электрон тасымалдаушы тізбектегі электрондардың соңғы қабылдағышы:','Оттек','Сутек','НАД','Көмірқышқыл газы'],
+['b','§9','38 молекула АТФ-тің 34 молекуласын қай процесс береді?','Тыныс алу тізбегі','Гликолиз','Кребс циклі','Сүтқышқылды ашу'],
+
+['b','§10','АТФ синтезінің пайдалы әсер коэффициенті:','50%','10%','25%','90%']
+];
+
+var $ = function(s){ return document.querySelector(s); };
+var S = { mode:'practice', order:[], opts:[], ans:[], i:0, t0:0, timer:null };
+
+function shuffle(a){
+  for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function fmt(ms){
+  var s=Math.floor(ms/1000), m=Math.floor(s/60); s=s%60;
+  return m+':'+(s<10?'0':'')+s;
+}
+function show(id){
+  ['start','quiz','result'].forEach(function(x){ $('#'+x).hidden = (x!==id); });
+  window.scrollTo(0,0);
+}
+function tick(){ $('#time').textContent = fmt(Date.now()-S.t0); }
+function allIdx(){ return Q.map(function(_,i){ return i; }); }
+
+function begin(list){
+  S.order = shuffle(list.slice());
+  S.opts = S.order.map(function(k){ return shuffle(Q[k].slice(3)); });
+  S.ans = S.order.map(function(){ return null; });
+  S.i = 0; S.t0 = Date.now();
+  clearInterval(S.timer); S.timer = setInterval(tick,1000); tick();
+  var t = $('#ticks'); t.textContent = '';
+  t.style.gridTemplateColumns = 'repeat('+S.order.length+',1fr)';
+  for (var j=0;j<S.order.length;j++){ var d=document.createElement('span'); d.className='tick'; t.appendChild(d); }
+  show('quiz'); render();
+}
+
+function render(){
+  var n=S.order.length, row=Q[S.order[S.i]];
+  $('#pos').textContent = (S.i+1)+' / '+n;
+  $('#q').textContent = row[2];
+  var box=$('#opts'); box.textContent='';
+  S.opts[S.i].forEach(function(t,k){
+    var b=document.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('data-t',t);
+    var key=document.createElement('span'); key.className='key'; key.textContent=String(k+1);
+    var tx=document.createElement('span'); tx.textContent=t;
+    var mk=document.createElement('span'); mk.className='mark'; mk.setAttribute('aria-hidden','true');
+    b.appendChild(key); b.appendChild(tx); b.appendChild(mk);
+    b.addEventListener('click',function(){ choose(k); });
+    box.appendChild(b);
+  });
+  paint();
+  window.scrollTo(0,0);
+  $('#q').focus({preventScroll:true});
+}
+
+function paint(){
+  var i=S.i, row=Q[S.order[i]], a=S.ans[i], correct=row[3], practice=(S.mode==='practice');
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
+    var t=b.getAttribute('data-t'), mk=b.querySelector('.mark');
+    b.classList.remove('ok','bad','sel'); mk.textContent='';
+    b.setAttribute('aria-disabled', (practice && a!==null) ? 'true' : 'false');
+    if (a===null) return;
+    if (practice){
+      if (t===correct){ b.classList.add('ok'); mk.textContent='✓'; }
+      else if (t===a){ b.classList.add('bad'); mk.textContent='✕'; }
+    } else if (t===a){ b.classList.add('sel'); }
+  });
+  var fb=$('#fb'); fb.className='fb'; fb.textContent='';
+  if (practice && a!==null){
+    if (a===correct){ fb.classList.add('good'); fb.textContent='Дұрыс.'; }
+    else { fb.classList.add('bad'); fb.textContent='Қате. Дұрыс жауап: '+correct; }
+  }
+  $('#next').disabled = (a===null);
+  $('#next').textContent = (i===S.order.length-1) ? 'Аяқтау' : 'Келесі';
+  $('#prev').hidden = practice || i===0;
+
+  var ticks=$('#ticks').children, okc=0, ansc=0;
+  S.order.forEach(function(k,j){
+    var x=S.ans[j], c='tick';
+    if (x!==null){
+      ansc++;
+      if (practice){ if (x===Q[k][3]){ c+=' ok'; okc++; } else c+=' bad'; }
+      else c+=' sel';
+    }
+    if (j===i) c+=' cur';
+    ticks[j].className=c;
+  });
+  $('#live').textContent = practice ? ('Дұрыс: '+okc) : ('Жауап берілді: '+ansc);
+}
+
+function choose(k){
+  var i=S.i;
+  if (S.mode==='practice' && S.ans[i]!==null) return;
+  S.ans[i]=S.opts[i][k];
+  paint();
+  if (S.mode==='practice') $('#next').focus({preventScroll:true});
+}
+function next(){
+  if (S.ans[S.i]===null) return;
+  if (S.i<S.order.length-1){ S.i++; render(); } else finish();
+}
+function prev(){ if (S.mode!=='practice' && S.i>0){ S.i--; render(); } }
+
+function finish(){
+  clearInterval(S.timer);
+  var n=S.order.length, ok=0, g={e:[0,0], b:[0,0]}, wrong=[];
+  S.order.forEach(function(k,j){
+    var row=Q[k], good=(S.ans[j]===row[3]);
+    g[row[0]][1]++;
+    if (good){ ok++; g[row[0]][0]++; } else wrong.push({k:k, a:S.ans[j]});
+  });
+  var pct=Math.round(ok/n*100);
+  $('#sc').textContent=ok; $('#of').textContent='/ '+n;
+  $('#pct').textContent=pct+'%'; $('#pctbar').style.width=pct+'%';
+  $('#spent').textContent=fmt(Date.now()-S.t0);
+  var v = pct>=90 ? 'Өте жақсы нәтиже.' : pct>=75 ? 'Жақсы нәтиже.' : pct>=50 ? 'Қанағаттанарлық. Қателерді қайталаңыз.' : 'Тақырыпты қайта қайталап шығыңыз.';
+  $('#verdict').textContent = v;
+
+  var ol=$('#wrong'); ol.textContent='';
+  wrong.forEach(function(w){
+    var row=Q[w.k], li=document.createElement('li');
+    var q=document.createElement('p'); q.className='q'; q.textContent=row[2];
+    var a1=document.createElement('p'); a1.className='a bad'; a1.textContent='Сіздің жауабыңыз: '+(w.a===null?'жауап берілмеген':w.a);
+    var a2=document.createElement('p'); a2.className='a good'; a2.textContent='Дұрыс жауап: '+row[3];
+    li.appendChild(q); li.appendChild(a1); li.appendChild(a2); ol.appendChild(li);
+  });
+  $('#wrongbox').hidden = (wrong.length===0);
+  $('#retry').hidden = (wrong.length===0);
+  S.wrongIdx = wrong.map(function(w){ return w.k; });
+  show('result');
+}
+
+$('#go').addEventListener('click',function(){
+  var m=document.querySelector('input[name="mode"]:checked');
+  S.mode = m ? m.value : 'practice';
+  begin(allIdx());
+});
+$('#next').addEventListener('click',next);
+$('#prev').addEventListener('click',prev);
+$('#again').addEventListener('click',function(){ begin(allIdx()); });
+$('#retry').addEventListener('click',function(){ if (S.wrongIdx && S.wrongIdx.length) begin(S.wrongIdx); });
+$('#home').addEventListener('click',function(){ clearInterval(S.timer); show('start'); });
+
+document.addEventListener('keydown',function(e){
+  if ($('#quiz').hidden) return;
+  if (e.ctrlKey||e.metaKey||e.altKey) return;
+  if (e.key>='1' && e.key<='4'){ choose(parseInt(e.key,10)-1); return; }
+  if (e.key==='ArrowRight'){ next(); return; }
+  if (e.key==='ArrowLeft'){ prev(); return; }
+  if (e.key==='Enter'){
+    var el=document.activeElement;
+    if (el && el.tagName==='BUTTON') return;
+    next();
+  }
+});
+</script>
+
+</body></html>
