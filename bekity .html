@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Биология тесті: жасушалық цикл</title>
+<meta name="claude:search" content="Қазақ тіліндегі биология тест сайты: жасушалық цикл, митоз, гаметогенез, бағаналы жасушалар, қартаю. 8 нұсқа, әр нұсқада 5 сұрақ, төрт жауап нұсқасы бар. Нұсқаны таңдап немесе барлық сұрақтарды араластырып тапсыруға болады.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2f8;--ink:#2a1f4d;--mute:#6d6488;--card:#fff;--line:#d9d0e6;--pri:#3b2a6b;--onpri:#fff;--ok:#1f7a55;--okbg:#e2f3ea;--bad:#c0305f;--badbg:#fbe3ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17122a;--ink:#ece6f8;--mute:#a79dc4;--card:#221b3d;--line:#3a3160;--pri:#b9a6ff;--onpri:#17122a;--ok:#6fd7a5;--okbg:#17352a;--bad:#ff7aa2;--badbg:#3d1a2a}}
+:root[data-theme="dark"]{--bg:#17122a;--ink:#ece6f8;--mute:#a79dc4;--card:#221b3d;--line:#3a3160;--pri:#b9a6ff;--onpri:#17122a;--ok:#6fd7a5;--okbg:#17352a;--bad:#ff7aa2;--badbg:#3d1a2a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif}
+main{max-width:640px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px}
+p.lead{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.v{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px;text-align:left}
+.v b{display:block;font-size:19px}
+.v span{color:var(--mute);font-size:14px}
+.v:hover{border-color:var(--pri)}
+.all{grid-column:1/-1;background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.all span{color:inherit;opacity:.85}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:6px 0 20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.q{font-size:21px;font-weight:600;line-height:1.35;margin:0 0 18px}
+.o{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;margin-bottom:10px}
+.o:hover:not(:disabled){border-color:var(--pri)}
+.o.ok{background:var(--okbg);border-color:var(--ok)}
+.o.bad{background:var(--badbg);border-color:var(--bad)}
+.o:disabled{cursor:default}
+.nx{margin-top:8px;background:var(--pri);color:var(--onpri);border:0;border-radius:10px;padding:13px 22px;font-weight:600}
+.sc{font-size:54px;font-weight:700;margin:6px 0}
+.rev{background:var(--card);border-left:4px solid var(--bad);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:15px}
+.rev em{color:var(--ok);font-style:normal;font-weight:600}
+.ghost{background:none;border:1.5px solid var(--line);border-radius:10px;padding:12px 18px;margin-right:8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+<h1>Жасушалық цикл. Көбею. Өсу, даму</h1>
+<p class="lead">Биология, 10–11 сынып. Сұрақтар 8 нұсқадан араласып шығады, жауаптар да әр жолы араласады.</p>
+<div class="grid" id="grid"></div>
+</section>
+<section id="quiz" class="hide">
+<div class="meta"><span id="tag"></span><span id="cnt"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<p class="q" id="qt"></p>
+<div id="opts"></div>
+<button class="nx hide" id="nx">Келесі сұрақ</button>
+</section>
+<section id="res" class="hide">
+<div id="tag2" class="meta"></div>
+<div class="sc" id="sc"></div>
+<p id="msg" class="lead"></p>
+<div id="rv"></div>
+<p><button class="ghost" id="again">Қайта тапсыру</button><button class="ghost" id="menu">Басты бет</button></p>
+</section>
+</main>
+<script>
+const D=[
+["Қартаю генін ата|Клото|Прогерин|Теломераза|Хоуминг","Балалардың көздерінде болатын қатерлі ісік ауруы|Ретинобластома|Нейрофиброматоз|Миома|Липома","Арахис пен бидайдың көгеруі салдарынан жинақталатын токсин|Афлатоксин|Канцероген|Ретровирус|Клото","Екі сперматозоидтің бірден енуіне кедергі келтіреді|Сәулелі тәж|Жасуша мембранасы|Талшық|Ядрошық","Өздігінен жаңаратын және басқа жасушаларға бастама бере алатын жасушалар|Бағаналы жасушалар|Гаметалар|Ісік жасушалары|Зиготалар"],
+["Қарапайымдылардың тікелей бөліну түрі|Амитоз|Мейоз|Митоз|Партеногенез","ДНҚ молекуласының екі еселенуі (репликация) жүретін интерфаза кезеңі|S фазасы|G1 фазасы|G2 фазасы|М фазасы","Ісік жасушаларының пайда болу процесі|Канцерогенез|Гаметогенез|Овогенез|Репликация","Қартаю процесін фагоцитоздық ілім негізінде түсіндірген ғалым|Мечников|Дарвин|Мендель|Пастер","Тек сперматогенезге тән, оогенезде болмайтын кезең|Түзілу (қалыптасу) кезеңі|Көбею кезеңі|Өсу кезеңі|Жетілу кезеңі"],
+["Аналық жыныс жасушаларының түзілу процесі|Овогенез|Сперматогенез|Амитоз|Телофаза","Бірінші реттік сперматоциттердің хромосома жиынтығы|2n4c|n2c|2n2c|nc","Бағаналы жасушалардың зақымданған аймақты тауып қалпына келтіру процесі|Хоуминг|Репликация|Партеногенез|Канцерогенез","Қалыптан тыс ерте қартаю|Прогерия|Геронтология|Метастаз|Амитоз","ДНҚ молекуласының екі еселенуі|Репликация|Транскрипция|Хоуминг|Цитокинез"],
+["Жынысты көбеюдің ерекше түрөзгерісі|Партеногенез|Амитоз|Хоуминг|Регенерация","Цитокинез процесі жүретін фаза|Телофаза|Профаза|Метафаза|Анафаза","Тұтас организмнің саралану қабілеті|Тотипотенттілік|Мультипотенттілік|Хоуминг|Прогерия","Бірінші реттік овоциттердің хромосома мен ДНҚ жиынтығы|2n4c|n2c|2n2c|n4c","Хроматидтердің ажырап, полюстерге тартылуы жүретін митоз сатысы|Анафаза|Метафаза|Профаза|Телофаза"],
+["Сперматогенездің бірінші кезеңі|Көбею|Өсу|Жетілу|Түзілу","Бағаналы жасушалардың ерекшелігін анықтайтын факторлар қайда орналасады?|Цитоплазмада|Ядрошықта|Жасуша қабығында|Талшықта","Екінші реттік сперматоциттердің хромосома мен ДНҚ жиынтығы|n2c|2n4c|2n2c|nc","Сперматозоидқа қозғалуға мүмкіндік беретін бөлігі|Талшығы (құйрығы)|Басы|Акросомасы|Ядросы","Митоздың соңғы фазасы|Телофаза|Анафаза|Метафаза|Профаза"],
+["Диплоидты организмнің эмбрионалды дамуының бастапқы нүктесі|Зигота|Гамета|Бластула|Сперматозоид","Бір бағаналы жасуша мен бір жіктелген жасуша түзілетін бөліну түрі|Асимметриялық бөліну|Стохастикалық бөліну|Амитоз|Мейоз","\"Геронтология\" терминін ұсынған ғалым|И.И. Мечников|Г. Мендель|Т. Морган|Ч. Дарвин","15–25 жас аралығында байқалатын ерте қартаю синдромы|Вернер|Даун|Патау|Шерешевский-Тернер","Овогенез неше кезеңнен тұрады?|3|2|4|5"],
+["Овогенезде болмайтын кезең|Қалыптасу кезеңі|Көбею кезеңі|Өсу кезеңі|Жетілу кезеңі","Аналық жасушадағы генетикалық материал жаңа жас жасушаларға тең бөлінетін бөліну|Митоз|Мейоз|Амитоз|Гаметогенез","Екінші реттік овоциттердің хромосома және ДНҚ жиынтығы|n2c|2n4c|2n2c|nc","Гаметогенездің қай кезеңінде мейоздың интерфазасы жүреді?|Өсу кезеңі|Көбею кезеңі|Жетілу кезеңі|Қалыптасу кезеңі","Обыр туғызғыш заттардың жалпы атауы|Канцерогендер|Мутагендер|Гормондар|Ферменттер"],
+["Жұмыртқа жасушасы мен сперматозоид қосылу процесі қалай аталады?|Ұрықтану|Гаметогенез|Овогенез|Партеногенез","Адамдағы хромосома саны|46|44|48|23","Гестация мерзімі 9–12 аптаны құрағанда алынатын бағаналы жасушалар|Феталдық бағаналы жасушалар|Эмбрионалдық бағаналы жасушалар|Ересек ағзаның бағаналы жасушалары|Индукцияланған бағаналы жасушалар","РНҚ-лы вирустарды басқаша қалай атаймыз?|Ретровирустар|Бактериофагтар|Аденовирустар|Герпесвирустар","Еш уақытта қатерлі ісікке ауыспайтын аурулар|Миома және липома|Саркома және карцинома|Лейкоз және меланома|Карцинома және миелома"]
+].map((v,i)=>v.map(s=>{const a=s.split("|");return{q:a[0],c:a[1],o:a.slice(1),v:i+1}}));
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let cur=null,qs=[],i=0,score=0,wrong=[];
+function show(id){["home","quiz","res"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+function home(){const g=$("grid");g.innerHTML="";
+const b=document.createElement("button");b.className="v all";b.innerHTML="<b>Тестті бастау</b><span>Әр нұсқадан 4–5 сұрақ, барлығы араласады</span>";b.onclick=()=>start(-1);g.appendChild(b);show("home")}
+function start(k){cur=k;
+if(k<0){qs=[];D.forEach(v=>{qs=qs.concat(sh(v).slice(0,4+(Math.random()<.5?1:0)))});qs=sh(qs)}else qs=sh(D[k]);
+i=0;score=0;wrong=[];show("quiz");ask()}
+function ask(){const q=qs[i];$("tag").textContent="Аралас тест";
+$("cnt").textContent=(i+1)+" / "+qs.length;$("pb").style.width=(i/qs.length*100)+"%";$("qt").textContent=q.q;
+const box=$("opts");box.innerHTML="";$("nx").classList.add("hide");
+sh(q.o).forEach(t=>{const b=document.createElement("button");b.className="o";b.textContent=t;b.onclick=()=>pick(b,t);box.appendChild(b)})}
+function pick(b,t){const q=qs[i];[...$("opts").children].forEach(x=>{x.disabled=true;if(x.textContent===q.c)x.classList.add("ok")});
+if(t===q.c)score++;else{b.classList.add("bad");wrong.push({q:q.q,a:t,c:q.c})}
+$("nx").textContent=i===qs.length-1?"Нәтижені көру":"Келесі сұрақ";$("nx").classList.remove("hide");$("nx").focus()}
+$("nx").onclick=()=>{i++;i<qs.length?ask():finish()};
+function finish(){show("res");$("tag2").textContent=cur<0?"Аралас тест":(cur+1)+"-нұсқа";
+$("sc").textContent=score+" / "+qs.length;const p=score/qs.length;
+$("msg").textContent=p===1?"Барлығы дұрыс. Тамаша нәтиже!":p>=.7?"Жақсы нәтиже. Қателерді қарап шық.":"Тақырыпты қайталап, қайта тапсырып көр.";
+const r=$("rv");r.innerHTML="";wrong.forEach(w=>{const d=document.createElement("div");d.className="rev";
+const a=document.createElement("div");a.textContent=w.q;const b=document.createElement("div");b.textContent="Сенің жауабың: "+w.a;
+const c=document.createElement("div");c.innerHTML="<em>Дұрыс жауап:</em> ";c.appendChild(document.createTextNode(w.c));d.append(a,b,c);r.appendChild(d)})}
+$("again").onclick=()=>start(cur);$("menu").onclick=home;
+home();
+</script>
+</body>
+</html>
